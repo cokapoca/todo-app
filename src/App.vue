@@ -4,6 +4,8 @@ import TaskList from './components/TaskList.vue'
 import { useTaskStore } from './stores/taskStore'
 
 const store = useTaskStore()
+// REVIEW: Загрузка tasks — когда уберёшь вызов loadTasks() из определения стора, вызывай загрузку здесь: в onMounted(() => store.loadTasks()). App — верхний слой приложения, поэтому инициализация данных при монтировании корня логична и предсказуема.
+// REVIEW: Сейчас filter меняется напрямую в шаблоне. Лучше в сторе завести экшен setFilter(value) и вызывать store.setFilter('all') и т.д. Значения фильтра можно вынести в константы/объект (см. комментарий в taskStore.js).
 </script>
 
 <template>

@@ -8,6 +8,7 @@ const store = useTaskStore()
 const editing = ref(false)
 const editTitle = ref(props.task.title)
 const editDesc = ref(props.task.description || '')
+// REVIEW: editTitle/editDesc задаются один раз при монтировании. Если props.task сменится (другая задача, обновление из стора), поля не обновятся. Добавь watch на props.task с immediate: true и внутри задавай editTitle.value = t.title, editDesc.value = t.description || ''
 
 const save = () => {
   store.updateTask(props.task.id, {
@@ -38,18 +39,21 @@ const save = () => {
     </div>
 
     <div class="actions">
+      <!-- REVIEW: Лучше подпись по-русски для единообразия: "Редактировать" -->
       <button v-if="!editing" @click="editing = true">edit</button>
 
+      <!-- REVIEW: Иконки — см. TaskForm: нужна папка assets/icons и импорт. Alt должен быть разный: "Отметить выполненной" -->
       <button 
         type="button"
         class="toggle-btn"
         :class="{ 'is-done': task.done }"
         @click="store.toggleDone(task.id)"
       >
-        <img src="/src/components/icons/done.png" alt="добавить" width="22" height="22">
+        <img src="/src/components/icons/done.png" alt="Отметить выполненной" width="22" height="22">
       </button>
 
-      <button class="delete" @click="store.deleteTask(task.id)"><img src="/src/components/icons/delete.png" alt="добавить" width="22" height="22"></button>
+      <!-- REVIEW: Alt для кнопки удаления: "Удалить" -->
+      <button class="delete" @click="store.deleteTask(task.id)"><img src="/src/components/icons/delete.png" alt="Удалить" width="22" height="22"></button>
     </div>
   </div>
 </template>
